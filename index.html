@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Échiquier - Fête Forêt</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="page active" id="page0">
+  <img src="logo_la_fete.png" alt="Logo Fête" id="logoPage0">
+  <div class="photo-gallery">
+    <img src="Photo1.png" alt="Photo1">
+    <img src="Photo2.png" alt="Photo2">
+    <img src="Photo3.png" alt="Photo3">
+  </div>
+  <button class="nextBtn" onclick="goTo('accueil')">Suivant →</button>
+</div>
+
+<div class="page" id="accueil">
+  <div class="logo-zone">
+    <img id="logo" src="logo_la_fete.png" alt="Logo Fête Forêt">
+    <h1 id="titreJeu">Échiquier</h1>
+    <p class="regle-jeu">Bienvenue dans l'univers de la Fête Forêt</p>
+  </div>
+  <div class="accueil-buttons">
+    <button onclick="goTo('modeJeux')">Mode de jeu +</button>
+    <button onclick="openPDF()">Règles</button>
+    <button onclick="startTournament()">Tournois</button>
+  </div>
+</div>
+
+<div class="page" id="modeJeux">
+  <button class="backBtn" onclick="goTo('accueil')">←</button>
+  <h3>Mode de jeu +</h3>
+  <div class="accueil-buttons">
+      <button onclick="goTo('pageChronoSelection')">Chronomètre</button>
+  </div>
+</div>
+
+<div class="page" id="pageChronoSelection">
+  <button class="backBtn" onclick="goTo('modeJeux')">←</button>
+  <h3>Chronomètre</h3>
+
+  <p style="font-size: 14px; margin-bottom: 10px;">Choisissez la durée :</p>
+  <div class="time-selector">
+      <button class="btn-time" onclick="setBaseTime(5)">5 min</button>
+      <button class="btn-time active-time-btn" id="default-time" onclick="setBaseTime(10)">10 min</button>
+      <button class="btn-time" onclick="setBaseTime(20)">20 min</button>
+  </div>
+  
+  <div class="chess-timer-container">
+    <div class="timer-card" id="card-j1" onclick="switchTimer(2)">
+      <h4>Joueur 1</h4>
+      <div class="timer-display" id="display-j1">10:00</div>
+    </div>
+
+    <div class="timer-card" id="card-j2" onclick="switchTimer(1)">
+      <h4>Joueur 2</h4>
+      <div class="timer-display" id="display-j2">10:00</div>
+    </div>
+  </div>
+
+  <div class="timer-controls">
+    <button onclick="togglePauseTimer()" id="btn-pause">Démarrer</button>
+    <button onclick="resetChessTimers()">Reset</button>
+  </div>
+</div>
+
+<div class="page" id="tournament">
+  <h3>Tournoi</h3>
+  <div id="tournamentBracket" class="tournament-container"></div>
+  <button class="backBtn" onclick="goTo('accueil')">←</button>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
